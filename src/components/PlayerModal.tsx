@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowLeftRight, Sparkles, Shield } from "lucide-react";
+import { X, ArrowLeftRight, Shield } from "lucide-react";
 import { Player, POSITION_META } from "../data/lineups";
 import { JerseySvg } from "./JerseySvg";
 import { emitElementFlowerBurst, playLuckyBounceSfx } from "../utils/doorSound";
@@ -142,7 +142,6 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({
               {/* Biệt tài callout */}
               <div className="mt-4 rounded-xl border border-amber-400/40 bg-gradient-to-r from-[#7F1D1D]/35 via-[#13264F]/60 to-[#7F1D1D]/35 p-3.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                  {/* <Sparkles className="h-3.5 w-3.5" /> */}
                   <span>Special Trait</span>
                 </div>
                 <p className="mt-1 text-base font-bold text-amber-50">
