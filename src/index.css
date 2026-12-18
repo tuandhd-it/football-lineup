@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --team-navy: #0b1938;
+    --team-navy-deep: #060f24;
+    --team-sky: #5aa5d8;
+    --tet-red: #b91c1c;
+    --tet-crimson: #991b1b;
+    --tet-gold: #f5c542;
+    --tet-gold-bright: #ffe484;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Flowing regal serif for titles (replaces boxy condensed caps) */
+.font-heritage {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Soft calligraphic serif for Tết couplets & plaques */
+.font-couplet {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+/* Graceful Vietnamese script flourish */
+.font-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+/* Athletic jersey numerals & formation codes only */
+.font-numeral {
+  font-family: 'Oswald', 'Be Vietnam Pro', sans-serif;
+}
+
+/* Keep legacy alias mapped to soft heritage serif for headings */
+.font-display {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+/* 3D Perspective helpers for inward-swinging gates */
+.gate-perspective {
+  perspective: 1700px;
+  perspective-origin: 50% 50%;
+}
+
+.gate-leaf-3d {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Shimmer sweep animation (GPU transform only) */
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+  }
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 228, 132, 0.26) 48%,
+    rgba(255, 255, 255, 0.44) 52%,
+    rgba(255, 228, 132, 0.22) 56%,
+    transparent 80%
+  );
+  animation: shimmerSweep 4.6s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Gentle lantern / couplet sway (GPU transform only) */
+@keyframes tetSway {
+  0%, 100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.animate-tet-sway {
+  transform-origin: top center;
+  animation: tetSway 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-tet-sway-delayed {
+  transform-origin: top center;
+  animation: tetSway 6.4s ease-in-out 1.5s infinite;
+  will-change: transform;
+}
+
+/* Smooth 60fps 3D levitation for side props & mascots */
+@keyframes float3d {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(1.2deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3d 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-3d-delayed {
+  animation: float3d 4.6s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+/* Pitch grass mowing stripes with warm festive edge tint */
+.pitch-turf {
+  background:
+    radial-gradient(ellipse 86% 68% at 50% 48%, rgba(22, 105, 54, 0.94) 0%, rgba(11, 60, 32, 0.97) 64%, rgba(26, 12, 14, 0.98) 100%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.048) 0px,
+      rgba(255, 255, 255, 0.048) 36px,
+      rgba(0, 0, 0, 0.052) 36px,
+      rgba(0, 0, 0, 0.052) 72px
+    );
+  background-blend-mode: overlay, normal;
+}
+
+/* Stadium broadcast spotlight cones */
+.stadium-floodlight-left {
+  background: conic-gradient(
+    from 118deg at 0% 0%,
+    rgba(255, 224, 130, 0.16) 0deg,
+    rgba(245, 158, 11, 0.08) 18deg,
+    transparent 42deg
+  );
+}
+
+.stadium-floodlight-right {
+  background: conic-gradient(
+    from 200deg at 100% 0%,
+    transparent 0deg,
+    rgba(245, 158, 11, 0.08) 24deg,
+    rgba(255, 224, 130, 0.16) 42deg
+  );
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #120608;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 66, 0.35);
+  border-radius: 999px;
+}
