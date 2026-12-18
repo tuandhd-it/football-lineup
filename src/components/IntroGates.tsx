@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
-import { ChibiGoat } from './ChibiGoat';
-import { TetLantern } from './TetDecorations';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sparkles } from "lucide-react";
+import { ChibiGoat } from "./ChibiGoat";
+import { TetLantern } from "./TetDecorations";
 
 interface IntroGatesProps {
   onOpenStart: () => void;
@@ -19,17 +19,38 @@ const SOFT_GATE_EASE = [0.34, 0.03, 0.2, 1] as const;
 const TopCloudValance: React.FC<{ isOpening: boolean }> = ({ isOpening }) => (
   <motion.div
     initial={{ opacity: 0.95, y: 0 }}
-    animate={isOpening ? { y: '-110%', opacity: 0 } : { y: 0, opacity: 0.95 }}
+    animate={isOpening ? { y: "-110%", opacity: 0 } : { y: 0, opacity: 0.95 }}
     transition={{ duration: 1.75, delay: 0.12, ease: SOFT_GATE_EASE }}
     className="pointer-events-none absolute inset-x-0 top-0 z-30"
-    style={{ willChange: 'transform, opacity' }}
+    style={{ willChange: "transform, opacity" }}
   >
-    <svg viewBox="0 0 1440 86" preserveAspectRatio="none" className="h-12 sm:h-16 w-full" fill="none">
+    <svg
+      viewBox="0 0 1440 86"
+      preserveAspectRatio="none"
+      className="h-12 sm:h-16 w-full"
+      fill="none"
+    >
       <defs>
-        <linearGradient id="valanceGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-          <stop offset="0%" stopColor="#3D0409" />
-          <stop offset="75%" stopColor="#6D0B14" />
-          <stop offset="100%" stopColor="#991B1B" stopOpacity="0.88" />
+        <linearGradient
+          id="valanceGrad"
+          x1="50%"
+          y1="0%"
+          x2="50%"
+          y2="100%"
+        >
+          <stop
+            offset="0%"
+            stopColor="#3D0409"
+          />
+          <stop
+            offset="75%"
+            stopColor="#6D0B14"
+          />
+          <stop
+            offset="100%"
+            stopColor="#991B1B"
+            stopOpacity="0.88"
+          />
         </linearGradient>
       </defs>
       <path
@@ -50,51 +71,90 @@ const TopCloudValance: React.FC<{ isOpening: boolean }> = ({ isOpening }) => (
  * Stylized multi-layered Vietnamese Auspicious Cloud bank (Mây Ngũ Sắc / Vân Mây)
  * that parts smoothly left & right as the 3D gates swing inward.
  */
-const AuspiciousCloudBank: React.FC<{ side: 'left' | 'right'; isOpening: boolean }> = ({ side, isOpening }) => {
-  const isLeft = side === 'left';
+const AuspiciousCloudBank: React.FC<{
+  side: "left" | "right";
+  isOpening: boolean;
+}> = ({ side, isOpening }) => {
+  const isLeft = side === "left";
   return (
     <motion.div
-      initial={{ opacity: 0.94, x: '0%', scale: 1 }}
+      initial={{ opacity: 0.94, x: "0%", scale: 1 }}
       animate={
         isOpening
           ? {
-              x: isLeft ? '-62%' : '62%',
-              y: '6%',
+              x: isLeft ? "-62%" : "62%",
+              y: "6%",
               scale: 1.24,
               opacity: [0.95, 1, 0.55, 0],
             }
           : {
-              x: isLeft ? ['0%', '2%', '0%'] : ['0%', '-2%', '0%'],
+              x: isLeft ? ["0%", "2%", "0%"] : ["0%", "-2%", "0%"],
               opacity: 0.94,
             }
       }
       transition={
         isOpening
           ? { duration: 2.05, ease: SOFT_GATE_EASE }
-          : { duration: 5.8, repeat: Infinity, ease: 'easeInOut' }
+          : { duration: 5.8, repeat: Infinity, ease: "easeInOut" }
       }
       className={`pointer-events-none absolute bottom-0 z-30 w-[64%] max-w-[850px] ${
-        isLeft ? 'left-0' : 'right-0'
+        isLeft ? "left-0" : "right-0"
       }`}
-      style={{ willChange: 'transform, opacity' }}
+      style={{ willChange: "transform, opacity" }}
     >
       <svg
         viewBox="0 0 640 240"
         className="h-auto w-full"
-        style={{ transform: isLeft ? undefined : 'scaleX(-1)' }}
+        style={{ transform: isLeft ? undefined : "scaleX(-1)" }}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id={`cloudBack-${side}`} x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.45" />
-            <stop offset="50%" stopColor="#B91C1C" stopOpacity="0.62" />
-            <stop offset="100%" stopColor="#450A0A" stopOpacity="0.88" />
+          <linearGradient
+            id={`cloudBack-${side}`}
+            x1="50%"
+            y1="0%"
+            x2="50%"
+            y2="100%"
+          >
+            <stop
+              offset="0%"
+              stopColor="#F59E0B"
+              stopOpacity="0.45"
+            />
+            <stop
+              offset="50%"
+              stopColor="#B91C1C"
+              stopOpacity="0.62"
+            />
+            <stop
+              offset="100%"
+              stopColor="#450A0A"
+              stopOpacity="0.88"
+            />
           </linearGradient>
-          <linearGradient id={`cloudFront-${side}`} x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.94" />
-            <stop offset="42%" stopColor="#FDE68A" stopOpacity="0.88" />
-            <stop offset="100%" stopColor="#D97706" stopOpacity="0.8" />
+          <linearGradient
+            id={`cloudFront-${side}`}
+            x1="50%"
+            y1="0%"
+            x2="50%"
+            y2="100%"
+          >
+            <stop
+              offset="0%"
+              stopColor="#FFFBEB"
+              stopOpacity="0.94"
+            />
+            <stop
+              offset="42%"
+              stopColor="#FDE68A"
+              stopOpacity="0.88"
+            />
+            <stop
+              offset="100%"
+              stopColor="#D97706"
+              stopOpacity="0.8"
+            />
           </linearGradient>
         </defs>
 
@@ -140,11 +200,11 @@ const AuspiciousCloudBank: React.FC<{ side: 'left' | 'right'; isOpening: boolean
 /**
  * Corner blooming blossom branch SVG (Hoa Mai / Hoa Đào) adorning the top arch of the gate.
  */
-const CornerBlossomBough: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
+const CornerBlossomBough: React.FC<{ side: "left" | "right" }> = ({ side }) => (
   <svg
     viewBox="0 0 220 140"
     className={`pointer-events-none absolute top-4 z-10 w-36 sm:w-52 opacity-90 ${
-      side === 'left' ? 'left-0' : 'right-0 -scale-x-100'
+      side === "left" ? "left-0" : "right-0 -scale-x-100"
     }`}
     fill="none"
   >
@@ -162,14 +222,17 @@ const CornerBlossomBough: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
       opacity="0.7"
     />
     {[
-      { x: 56, y: 28, r: 10, c: '#FACC15' },
-      { x: 112, y: 54, r: 12, c: '#FDE047' },
-      { x: 96, y: 92, r: 9.5, c: '#FDA4AF' },
-      { x: 152, y: 74, r: 11, c: '#FACC15' },
-      { x: 184, y: 74, r: 8.5, c: '#FDA4AF' },
-      { x: 154, y: 112, r: 9, c: '#FDE047' },
+      { x: 56, y: 28, r: 10, c: "#FACC15" },
+      { x: 112, y: 54, r: 12, c: "#FDE047" },
+      { x: 96, y: 92, r: 9.5, c: "#FDA4AF" },
+      { x: 152, y: 74, r: 11, c: "#FACC15" },
+      { x: 184, y: 74, r: 8.5, c: "#FDA4AF" },
+      { x: 154, y: 112, r: 9, c: "#FDE047" },
     ].map((b, idx) => (
-      <g key={idx} transform={`translate(${b.x}, ${b.y})`}>
+      <g
+        key={idx}
+        transform={`translate(${b.x}, ${b.y})`}
+      >
         {[0, 72, 144, 216, 288].map((deg) => (
           <circle
             key={deg}
@@ -179,7 +242,12 @@ const CornerBlossomBough: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
             fill={b.c}
           />
         ))}
-        <circle cx="0" cy="0" r={b.r * 0.22} fill="#991B1B" />
+        <circle
+          cx="0"
+          cy="0"
+          r={b.r * 0.22}
+          fill="#991B1B"
+        />
       </g>
     ))}
   </svg>
@@ -189,23 +257,28 @@ const CornerBlossomBough: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
  * Softened, rounded Imperial Gate Leaf interior detailing (rounded inner moldings,
  * warm golden diffuse borders instead of sharp corners).
  */
-const GateLeafOrnament: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
-  const isLeft = side === 'left';
+const GateLeafOrnament: React.FC<{ side: "left" | "right" }> = ({ side }) => {
+  const isLeft = side === "left";
   return (
     <>
       <div
         className="pointer-events-none absolute inset-0 opacity-20"
         style={{
           backgroundImage:
-            'repeating-linear-gradient(90deg, rgba(255,224,130,0.07) 0px, rgba(255,224,130,0.07) 1px, transparent 1px, transparent 48px), radial-gradient(circle at 24px 24px, rgba(245,197,66,0.2) 1.2px, transparent 1.2px)',
-          backgroundSize: '48px 48px',
+            "repeating-linear-gradient(90deg, rgba(255,224,130,0.07) 0px, rgba(255,224,130,0.07) 1px, transparent 1px, transparent 48px), radial-gradient(circle at 24px 24px, rgba(245,197,66,0.2) 1.2px, transparent 1.2px)",
+          backgroundSize: "48px 48px",
         }}
       />
 
       <CornerBlossomBough side={side} />
 
-      <div className={`pointer-events-none absolute top-6 ${isLeft ? 'left-6 sm:left-12' : 'right-6 sm:right-12'} hidden sm:block`}>
-        <TetLantern className="h-24 w-16" delay={isLeft ? 0 : 1.2} />
+      <div
+        className={`pointer-events-none absolute top-6 ${isLeft ? "left-6 sm:left-12" : "right-6 sm:right-12"} hidden sm:block`}
+      >
+        <TetLantern
+          className="h-24 w-16"
+          delay={isLeft ? 0 : 1.2}
+        />
       </div>
 
       {/* Soft Rounded Carved Gold Frame */}
@@ -230,7 +303,9 @@ const GateLeafOrnament: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
           {/* Brass Ring Knocker positioned safely high & clear of center title plaque */}
           <div
             className={`pointer-events-none absolute top-[36%] -translate-y-1/2 flex flex-col items-center ${
-              isLeft ? 'right-12 sm:right-28 md:right-36' : 'left-12 sm:left-28 md:left-36'
+              isLeft
+                ? "right-12 sm:right-28 md:right-36"
+                : "left-12 sm:left-28 md:left-36"
             }`}
           >
             <div className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-2 border-amber-200/85 bg-gradient-to-br from-amber-200 via-amber-500 to-amber-800 shadow-md">
@@ -243,20 +318,33 @@ const GateLeafOrnament: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
         {/* MIDDLE CARVED WAIST BAND */}
         <div className="my-2 flex h-7 items-center justify-around rounded-full border border-amber-400/35 bg-[#46060B]/60 px-6">
           {[0, 1, 2, 3].map((i) => (
-            <span key={i} className="h-1.5 w-8 rounded-full bg-amber-300/40" />
+            <span
+              key={i}
+              className="h-1.5 w-8 rounded-full bg-amber-300/40"
+            />
           ))}
         </div>
 
         {/* LOWER CARVED RELIEF PANEL */}
         <div className="relative flex h-[45%] w-full flex-col justify-between rounded-2xl border border-amber-300/30 bg-gradient-to-b from-[#5E0911]/55 to-[#380408]/70 p-3">
           <div className="pointer-events-none flex flex-1 items-center justify-center opacity-22">
-            <svg viewBox="0 0 180 90" className="h-20 w-44" fill="none">
+            <svg
+              viewBox="0 0 180 90"
+              className="h-20 w-44"
+              fill="none"
+            >
               <path
                 d="M18 45 Q54 12 90 45 Q126 12 162 45 Q126 78 90 45 Q54 78 18 45 Z"
                 stroke="#FDE68A"
                 strokeWidth="1.8"
               />
-              <circle cx="90" cy="45" r="11" stroke="#F5C542" strokeWidth="1.8" />
+              <circle
+                cx="90"
+                cy="45"
+                r="11"
+                stroke="#F5C542"
+                strokeWidth="1.8"
+              />
             </svg>
           </div>
 
@@ -277,7 +365,10 @@ const GateLeafOrnament: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
 /**
  * "Song Dương Khai Môn" Softened 3D Inward-Gliding Imperial Gates with Billowing Cloud Veil.
  */
-export const IntroGates: React.FC<IntroGatesProps> = ({ onOpenStart, onGatesCleared }) => {
+export const IntroGates: React.FC<IntroGatesProps> = ({
+  onOpenStart,
+  onGatesCleared,
+}) => {
   const [isOpening, setIsOpening] = useState(false);
 
   const handleOpen = () => {
@@ -304,18 +395,24 @@ export const IntroGates: React.FC<IntroGatesProps> = ({ onOpenStart, onGatesClea
           <>
             <motion.div
               initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: [0, 0.88, 0.45, 0], scale: [0.6, 1.25, 1.7, 2.1] }}
+              animate={{
+                opacity: [0, 0.88, 0.45, 0],
+                scale: [0.6, 1.25, 1.7, 2.1],
+              }}
               transition={{ duration: 2.05, ease: SOFT_GATE_EASE }}
               className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,rgba(255,240,180,0.88)_0%,rgba(245,158,11,0.42)_36%,transparent_72%)]"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: "transform, opacity" }}
             />
             {/* Soft Seam Cloud Mist Cushion that masks & softens inner door edges while swinging */}
             <motion.div
               initial={{ opacity: 0, scaleX: 0.25 }}
-              animate={{ opacity: [0, 0.92, 0.55, 0], scaleX: [0.25, 1.35, 2.2, 2.8] }}
+              animate={{
+                opacity: [0, 0.92, 0.55, 0],
+                scaleX: [0.25, 1.35, 2.2, 2.8],
+              }}
               transition={{ duration: 1.95, ease: SOFT_GATE_EASE }}
               className="pointer-events-none absolute inset-y-0 left-1/2 z-25 w-[44%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,247,214,0.88)_0%,rgba(253,224,71,0.38)_38%,rgba(220,38,38,0.12)_65%,transparent_85%)]"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: "transform, opacity" }}
             />
           </>
         )}
@@ -324,26 +421,30 @@ export const IntroGates: React.FC<IntroGatesProps> = ({ onOpenStart, onGatesClea
       {/* LEFT 3D GATE LEAF — Rounded inner lip, gentle S-curve +66deg inward glide + soft dissolve */}
       <motion.div
         onClick={handleOpen}
-        initial={{ rotateY: 0, x: '0%', scale: 1, opacity: 1 }}
+        initial={{ rotateY: 0, x: "0%", scale: 1, opacity: 1 }}
         animate={
           isOpening
             ? {
                 rotateY: 66,
-                x: '-10%',
+                x: "-10%",
                 scale: 0.94,
                 opacity: [1, 0.96, 0.62, 0],
               }
-            : { rotateY: 0, x: '0%', scale: 1, opacity: 1 }
+            : { rotateY: 0, x: "0%", scale: 1, opacity: 1 }
         }
         transition={{
           rotateY: { duration: 2.05, ease: SOFT_GATE_EASE },
           x: { duration: 2.05, ease: SOFT_GATE_EASE },
           scale: { duration: 2.05, ease: SOFT_GATE_EASE },
-          opacity: { duration: 2.05, times: [0, 0.42, 0.76, 1], ease: 'easeInOut' },
+          opacity: {
+            duration: 2.05,
+            times: [0, 0.42, 0.76, 1],
+            ease: "easeInOut",
+          },
         }}
-        style={{ transformOrigin: '0% 50%' }}
+        style={{ transformOrigin: "0% 50%" }}
         className={`gate-leaf-3d relative z-20 flex h-full w-1/2 cursor-pointer flex-col justify-between overflow-hidden border-r border-amber-200/55 bg-gradient-to-br from-[#991520] via-[#720C15] to-[#42050A] shadow-[0_0_32px_rgba(255,214,102,0.32),inset_-18px_0_38px_rgba(255,200,90,0.12)] ${
-          isOpening ? 'rounded-r-[36px]' : 'rounded-r-[10px]'
+          isOpening ? "rounded-r-[36px]" : "rounded-r-[10px]"
         }`}
       >
         <GateLeafOrnament side="left" />
@@ -359,26 +460,30 @@ export const IntroGates: React.FC<IntroGatesProps> = ({ onOpenStart, onGatesClea
       {/* RIGHT 3D GATE LEAF — Rounded inner lip, gentle S-curve -66deg inward glide + soft dissolve */}
       <motion.div
         onClick={handleOpen}
-        initial={{ rotateY: 0, x: '0%', scale: 1, opacity: 1 }}
+        initial={{ rotateY: 0, x: "0%", scale: 1, opacity: 1 }}
         animate={
           isOpening
             ? {
                 rotateY: -66,
-                x: '10%',
+                x: "10%",
                 scale: 0.94,
                 opacity: [1, 0.96, 0.62, 0],
               }
-            : { rotateY: 0, x: '0%', scale: 1, opacity: 1 }
+            : { rotateY: 0, x: "0%", scale: 1, opacity: 1 }
         }
         transition={{
           rotateY: { duration: 2.05, ease: SOFT_GATE_EASE },
           x: { duration: 2.05, ease: SOFT_GATE_EASE },
           scale: { duration: 2.05, ease: SOFT_GATE_EASE },
-          opacity: { duration: 2.05, times: [0, 0.42, 0.76, 1], ease: 'easeInOut' },
+          opacity: {
+            duration: 2.05,
+            times: [0, 0.42, 0.76, 1],
+            ease: "easeInOut",
+          },
         }}
-        style={{ transformOrigin: '100% 50%' }}
+        style={{ transformOrigin: "100% 50%" }}
         className={`gate-leaf-3d relative z-20 flex h-full w-1/2 cursor-pointer flex-col justify-between overflow-hidden border-l border-amber-200/55 bg-gradient-to-bl from-[#991520] via-[#720C15] to-[#42050A] shadow-[0_0_32px_rgba(255,214,102,0.32),inset_18px_0_38px_rgba(255,200,90,0.12)] ${
-          isOpening ? 'rounded-l-[36px]' : 'rounded-l-[10px]'
+          isOpening ? "rounded-l-[36px]" : "rounded-l-[10px]"
         }`}
       >
         <GateLeafOrnament side="right" />
@@ -391,8 +496,14 @@ export const IntroGates: React.FC<IntroGatesProps> = ({ onOpenStart, onGatesClea
       </motion.div>
 
       {/* PARTING AUSPICIOUS TẾT CLOUDS (Mây Ngũ Sắc rẽ đôi khi cổng mở) */}
-      <AuspiciousCloudBank side="left" isOpening={isOpening} />
-      <AuspiciousCloudBank side="right" isOpening={isOpening} />
+      <AuspiciousCloudBank
+        side="left"
+        isOpening={isOpening}
+      />
+      <AuspiciousCloudBank
+        side="right"
+        isOpening={isOpening}
+      />
 
       {/* FLANKING 3D CHIBI GOATS — Positioned below CTA on mobile and flanking wide on md+ (0px collision!) */}
       <div className="pointer-events-none absolute inset-x-0 top-[76%] md:top-[56%] z-30 flex -translate-y-1/2 items-center justify-center">
@@ -453,29 +564,87 @@ export const IntroGates: React.FC<IntroGatesProps> = ({ onOpenStart, onGatesClea
               whileTap={{ scale: 0.97 }}
               className="pointer-events-auto shimmer-sweep group relative flex items-center gap-3 overflow-hidden rounded-full border-2 border-amber-300/90 bg-gradient-to-r from-[#9E141E] via-[#C81E2B] to-[#9E141E] px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold tracking-wide text-amber-50 shadow-[0_12px_32px_rgba(0,0,0,0.72),0_0_26px_rgba(245,197,66,0.42)] transition hover:border-amber-100 focus:outline-none focus:ring-4 focus:ring-amber-400/50 cursor-pointer"
             >
-              <svg className="h-5 w-5 shrink-0 text-amber-300 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="5.5" r="3.4" />
-                <circle cx="18.2" cy="10" r="3.4" />
-                <circle cx="15.8" cy="17.2" r="3.4" />
-                <circle cx="8.2" cy="17.2" r="3.4" />
-                <circle cx="5.8" cy="10" r="3.4" />
-                <circle cx="12" cy="12" r="2.5" fill="#991B1B" />
+              <svg
+                className="h-5 w-5 shrink-0 text-amber-300 transition-transform duration-500 group-hover:rotate-45"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <circle
+                  cx="12"
+                  cy="5.5"
+                  r="3.4"
+                />
+                <circle
+                  cx="18.2"
+                  cy="10"
+                  r="3.4"
+                />
+                <circle
+                  cx="15.8"
+                  cy="17.2"
+                  r="3.4"
+                />
+                <circle
+                  cx="8.2"
+                  cy="17.2"
+                  r="3.4"
+                />
+                <circle
+                  cx="5.8"
+                  cy="10"
+                  r="3.4"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="2.5"
+                  fill="#991B1B"
+                />
               </svg>
               <span className="relative z-10 font-heritage text-base sm:text-lg font-bold tracking-wide">
                 Click vào cổng để xem
               </span>
-              <svg className="h-5 w-5 shrink-0 text-amber-300 transition-transform duration-500 group-hover:-rotate-45" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="5.5" r="3.4" />
-                <circle cx="18.2" cy="10" r="3.4" />
-                <circle cx="15.8" cy="17.2" r="3.4" />
-                <circle cx="8.2" cy="17.2" r="3.4" />
-                <circle cx="5.8" cy="10" r="3.4" />
-                <circle cx="12" cy="12" r="2.5" fill="#991B1B" />
+              <svg
+                className="h-5 w-5 shrink-0 text-amber-300 transition-transform duration-500 group-hover:-rotate-45"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <circle
+                  cx="12"
+                  cy="5.5"
+                  r="3.4"
+                />
+                <circle
+                  cx="18.2"
+                  cy="10"
+                  r="3.4"
+                />
+                <circle
+                  cx="15.8"
+                  cy="17.2"
+                  r="3.4"
+                />
+                <circle
+                  cx="8.2"
+                  cy="17.2"
+                  r="3.4"
+                />
+                <circle
+                  cx="5.8"
+                  cy="10"
+                  r="3.4"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="2.5"
+                  fill="#991B1B"
+                />
               </svg>
             </motion.button>
 
             <span className="mt-3 font-couplet text-sm italic text-amber-100/80 drop-shadow">
-              Chạm vào cổng để mở màn khai xuân & phát nhạc Tết
+              Chạm vào cổng để mở màn khai xuân
             </span>
           </motion.div>
         )}
